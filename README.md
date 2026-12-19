@@ -2,150 +2,76 @@
 
 # AI-Firewall
 
-A research-driven security prototype exploring the design and development of a firewall for Artificial Intelligence systems, with a primary focus on Large Language Models (LLMs).
+A research-driven project exploring how to build a firewall for Large Language Models (LLMs) from scratch.
 
-> **Project Status:** Research and Planning
+> **Status:** Under Development | **Stage:** Research & Design
 
 </div>
 
 ---
 
-## Overview
+## About
 
-AI-Firewall is an experimental project focused on understanding how security mechanisms can be introduced between users and AI-powered applications.
+AI-Firewall is an experimental security layer designed to inspect interactions between users and AI models, identify potentially harmful instructions and reduce unintended model behaviour.
 
-The project follows an incremental development approach, beginning with fundamental detection techniques and progressively exploring more sophisticated methods based on experimental observations, limitations and measurable improvements.
-
-Each iteration aims to document the reasoning behind its design, implementation, evaluation and subsequent improvements.
+The project begins with simple detection techniques and progressively evolves as their limitations are discovered through research and experimentation.
 
 ---
 
-## Problem Statement
+## Why This Project?
 
-Large Language Models process natural language instructions and user-provided information within a shared context. This introduces security challenges where untrusted inputs may influence model behaviour, interfere with intended instructions or contribute to the disclosure of sensitive information.
+How can we identify harmful instructions within a seemingly legitimate user prompt?
 
-AI-Firewall investigates how an independent inspection layer can help identify and mitigate these risks while preserving legitimate user interactions.
-
----
-
-## Objectives
-
-- Understand the security challenges associated with LLMs.
-- Develop an AI firewall prototype from scratch.
-- Establish a simple baseline for threat detection.
-- Investigate the limitations of different detection techniques.
-- Explore rule-based, statistical and machine learning approaches.
-- Evaluate detection accuracy and computational overhead.
-- Document experimental findings and architectural decisions.
+This project explores that question by building an AI firewall from the ground up, understanding why individual approaches succeed or fail, and improving them through successive iterations.
 
 ---
 
-## Research Areas
+## Development Approach
 
-- Prompt Injection
-- Jailbreak Detection
-- Sensitive Information Disclosure
-- Input and Output Validation
-- Context-Aware Detection
-- Risk Scoring
-- False Positive and False Negative Reduction
+Each iteration follows a simple process:
 
----
-
-## Proposed Architecture
-
-```mermaid
-flowchart TD
-    A[User Input] --> B[Input Inspection]
-    B --> C{Policy Decision}
-    C -->|Allow| D[LLM]
-    C -->|Block| E[Request Rejected]
-    D --> F[Output Inspection]
-    F --> G{Policy Decision}
-    G -->|Allow| H[User Response]
-    G -->|Block| I[Response Withheld]
-```
+1. **Research** — Understand the problem and existing approaches.
+2. **Design** — Develop a possible solution.
+3. **Implement** — Translate the proposed logic into code.
+4. **Evaluate** — Test its effectiveness and identify limitations.
+5. **Improve** — Use experimental findings to guide the next iteration.
 
 ---
 
-## Development Methodology
+## Current Focus
 
-Every development iteration follows a structured research cycle.
+### v0.1.0 — Keyword-Based Detection
 
-1. Identify a security problem.
-2. Establish a hypothesis.
-3. Design the simplest feasible solution.
-4. Implement the proposed approach.
-5. Evaluate its effectiveness.
-6. Identify limitations and failure cases.
-7. Document findings.
-8. Introduce evidence-driven improvements.
+Establish a simple rule-based detection mechanism to identify potentially suspicious prompts using predefined keywords.
+
+This will serve as the baseline for evaluating future approaches.
 
 ---
 
-## Development Roadmap
+## Documentation
 
-| Phase | Focus                           | Status      |
-| :---: | :------------------------------ | :---------: |
-|   0   | Research and Repository Setup   | In Progress |
-|   1   | Keyword-Based Detection         | In Progress |
-|   2   | Pattern-Based Detection         |   Planned   |
-|   3   | Text Normalization              |   Planned   |
-|   4   | Rule-Based Risk Scoring         |   Planned   |
-|   5   | Statistical Analysis            |   Planned   |
-|   6   | Machine Learning Classification |   Planned   |
-|   7   | Semantic Analysis               |   Planned   |
-|   8   | Hybrid Detection                |   Planned   |
-|   9   | Output Inspection               |   Planned   |
-|  10   | Integration and Evaluation      |   Planned   |
-
-*The roadmap is subject to revision based on research findings.*
-
----
-
-## Evaluation Metrics
-
-The effectiveness of the proposed techniques will be evaluated using the following metrics where applicable.
-
-- Precision
-- Recall
-- F1 Score
-- False Positive Rate
-- False Negative Rate
-- Detection Latency
-- Resource Consumption
+| Document                                       | Description                                               |
+| :--------------------------------------------- | :-------------------------------------------------------- |
+| [Problem Statement](docs/problem-statement.md) | The problem, its significance and research goals          |
+| [Research](docs/research.md)                   | Research findings, experiments, learnings and citations   |
+| [Architecture](docs/architecture.md)           | System design and architectural evolution across versions |
 
 ---
 
 ## Technology Stack
 
-| Component          | Technology       |
-| :----------------- | :--------------- |
-| Primary Language   | Python           |
-| Version Control    | Git              |
-| Repository Hosting | GitHub           |
-| Machine Learning   | To be determined |
-| Model Integration  | To be determined |
+- Python
 
----
-
-## Project Philosophy
-
-The project prioritizes understanding the fundamental principles behind AI security mechanisms.
-
-Every significant improvement should address an identified limitation, be supported by experimental evidence and remain accessible through the project's development history.
+Additional technologies will be introduced as the project evolves.
 
 ---
 
 ## Disclaimer
 
-> AI-Firewall is an experimental research prototype intended for educational and defensive security purposes.
->
-> It is currently in the planning stage and has not been validated for production environments.
+> AI-Firewall is a research prototype developed for educational and defensive security purposes. It has not been validated for production use.
 
 ---
 
 ## License
 
-This project is licensed under the MIT License.
-See the [LICENSE](LICENSE) file for details.
+This project is licensed under the [MIT License](LICENSE).
