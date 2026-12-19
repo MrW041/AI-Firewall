@@ -142,3 +142,10 @@ Every significant improvement should address an identified limitation, be suppor
 > AI-Firewall is an experimental research prototype intended for educational and defensive security purposes.
 >
 > It is currently in the planning stage and has not been validated for production environments.
+
+---
+
+## License
+
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
