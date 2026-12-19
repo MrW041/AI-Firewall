@@ -1,57 +1,67 @@
 # Research and Development
 
-This document maintains a chronological record of the research,
-experiments, observations and technical decisions behind AI-Firewall.
-
-Each iteration documents the reasoning behind its implementation
-and the limitations that motivate further development.
-
-## Research Index
-
-| Version | Research Topic | Status |
-|---------|----------------|--------|
-| v0.1.0 | Keyword-Based Detection | Planned |
+This document records the research, technical decisions,
+experimental findings and lessons learned throughout the
+development of AI-Firewall.
 
 ---
 
 ## v0.1.0 — Keyword-Based Detection
 
-### 1. Research Question
+### Research Question
 
-How can potentially harmful instructions be identified using
-a simple keyword-based detection mechanism?
+Can potentially harmful prompts be identified using a
+predefined collection of suspicious words and phrases?
 
-### 2. Background Research
+### Background
 
-Pending research.
+Prompt injection occurs when untrusted instructions influence
+the intended behaviour of an LLM-based application [1].
 
-### 3. Key Learnings
+One possible starting point is rule-based filtering, where
+incoming prompts are inspected for predefined textual patterns.
 
-Pending research.
+### Initial Approach
 
-### 4. Proposed Solution
+The first implementation will use simple substring matching.
 
-Pending research.
+Each incoming prompt will be compared against a collection
+of predefined suspicious phrases. A matching phrase will
+cause the prompt to be flagged.
 
-### 5. Implementation Approach
+This approach requires no training data or external AI model
+and provides an interpretable baseline for future comparisons.
 
-Pending implementation.
+### Anticipated Limitations
 
-### 6. Experimental Results
+- Lack of contextual understanding
+- Dependence on predefined vocabulary
+- Sensitivity to text representation
+- Incorrect classification of legitimate prompts
+- Failure to identify unfamiliar suspicious patterns
 
-Pending evaluation.
+### Evaluation
 
-### 7. Observations and Limitations
+The implementation will be evaluated using labelled prompts
+and the following classification outcomes:
 
-Pending evaluation.
+- True Positives
+- True Negatives
+- False Positives
+- False Negatives
 
-### 8. Scope for Improvement
+The evaluation will draw on the broader benchmarking approach
+discussed by Liu et al. [2].
 
-Pending evaluation.
+### Experimental Findings
 
-### 9. References
+Pending implementation and testing.
 
-Research papers, technical documentation and other relevant
-sources will be cited here.
+### References
 
----
+[1] OWASP. LLM Prompt Injection Prevention Cheat Sheet.
+[Documentation](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
+
+[2] Liu et al. Formalizing and Benchmarking Prompt Injection
+Attacks and Defenses, 2023.
+[Research Paper](https://arxiv.org/abs/2310.12815)
